@@ -27,7 +27,7 @@ export function webAppJsonLd(lang: Lang = defaultLang): Record<string, unknown> 
 		'@context': 'https://schema.org',
 		'@type': 'WebApplication',
 		name: SITE_NAME,
-		url: SITE_URL,
+		url: canonical('/', lang),
 		applicationCategory: 'UtilitiesApplication',
 		operatingSystem: 'Any',
 		inLanguage: BCP47[lang],
@@ -47,7 +47,10 @@ export function faqJsonLd(entries: Array<{ q: string; a: string }>): Record<stri
 	};
 }
 
-export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>): Record<string, unknown> {
+export function breadcrumbJsonLd(
+	items: Array<{ name: string; path: string }>,
+	lang: Lang = defaultLang,
+): Record<string, unknown> {
 	return {
 		'@context': 'https://schema.org',
 		'@type': 'BreadcrumbList',
@@ -55,7 +58,7 @@ export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>): 
 			'@type': 'ListItem',
 			position: i + 1,
 			name: it.name,
-			item: canonical(it.path),
+			item: canonical(it.path, lang),
 		})),
 	};
 }

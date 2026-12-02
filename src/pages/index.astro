@@ -7,29 +7,37 @@ import { faqJsonLd, webAppJsonLd } from '../data/site';
 const faqs = [
 	{
 		q: 'Como usar o temporizador online?',
-		a: 'Escolha uma duração pronta ou ajuste horas, minutos e segundos. Toque em Iniciar para começar; você pode pausar, retomar ou reiniciar a contagem.',
+		a: 'Escolha uma duração pronta (como 5, 10 ou 25 minutos) ou ajuste horas, minutos e segundos no mostrador. Toque em Iniciar para começar a contagem regressiva; você pode pausar, retomar, adicionar 1 minuto ou reiniciar a qualquer momento.',
 	},
 	{
-		q: 'O temporizador toca um alarme sonoro?',
-		a: 'Sim. O navegador pode exigir uma interação antes de liberar áudio. Teste o som antes de começar e mantenha esta página aberta se precisar ouvir o aviso.',
+		q: 'O temporizador online toca um alarme sonoro?',
+		a: 'Sim. Há diferentes sons de alarme (como digital, sino e zen) com ajuste de volume. O navegador pode exigir uma interação prévia antes de liberar o áudio — use “Testar som” antes de começar e mantenha a página aberta se precisar ouvir o aviso.',
 	},
 	{
 		q: 'Não consigo ouvir o alarme. O que posso fazer?',
-		a: 'Abra Configurações, toque em Testar som, confira se o temporizador não está silenciado e aumente o volume. Verifique também o volume do aparelho e as permissões do navegador. Se o celular suspender a página ou bloquear o áudio, o aviso sonoro pode não tocar.',
+		a: 'Abra Configurações, toque em Testar som, confira se o temporizador não está silenciado e aumente o volume. Verifique também o volume do aparelho e as permissões do navegador. Se o celular suspender a página ou bloquear a tela, o aviso sonoro pode não tocar.',
+	},
+	{
+		q: 'Posso abrir vários temporizadores ao mesmo tempo?',
+		a: 'Sim. Toque em “Novo timer” acima do mostrador para criar quantas contagens regressivas simultâneas precisar — cada aba mantém seu próprio tempo, nome e modo.',
+	},
+	{
+		q: 'Como compartilhar um temporizador ao vivo em tempo real?',
+		a: 'Clique no ícone de transmissão ao vivo para gerar um link ou QR Code. Outras pessoas acompanham a mesma contagem regressiva sincronizada em tempo real pelo navegador, ideal para aulas, apresentações e grupos de estudo.',
 	},
 	{
 		q: 'A contagem continua correta se eu trocar de aba ou bloquear a tela?',
-		a: 'O tempo restante é recalculado pelo relógio quando você volta à página. Isso não garante que o navegador mantenha a página ativa nem que o alarme toque enquanto o aparelho estiver bloqueado ou suspenso.',
+		a: 'O tempo restante é recalculado pelo relógio do aparelho quando você volta à página. Isso evita atrasos visuais, embora o navegador possa limitar notificações ou áudio enquanto a aba estiver suspensa.',
 	},
 	{
 		q: 'O temporizador online é gratuito e funciona no celular?',
-		a: 'Sim. Você pode usar o temporizador no navegador do celular ou do computador, sem cadastro. Os controles se ajustam à tela e o áudio depende das permissões e configurações do aparelho.',
+		a: 'Sim. Você pode usar o temporizador online grátis no navegador do celular ou computador, sem cadastro e sem instalar nada. Também é possível adicionar um atalho na tela inicial.',
 	},
 ];
 ---
 <Base
-	title="Temporizador Online com Alarme e Tela Cheia | Grátis"
-	description="Configure seu temporizador online com alarme sonoro e tela cheia. Escolha minutos ou horas, inicie a contagem regressiva e controle seu tempo sem cadastro."
+	title="Temporizador Online com Alarme, Contagem Regressiva e Tela Cheia | Grátis"
+	description="Temporizador online grátis com alarme sonoro, tela cheia e contagem regressiva de segundos até horas. Cronômetro, Pomodoro e intervalos sem cadastro."
 	path="/"
 	jsonLd={[webAppJsonLd(), faqJsonLd(faqs)]}
 >
@@ -37,7 +45,7 @@ const faqs = [
 		<section class="text-center mb-5 hero-mesh">
 			<h1 class="text-3xl md:text-4xl font-semibold tracking-tight">Temporizador Online com Alarme</h1>
 			<p class="mt-2 text-base md:text-lg" style="color:var(--color-body)">
-				Configure a contagem regressiva, escolha um som e acompanhe o tempo — grátis e sem cadastro.
+				Configure a contagem regressiva, escolha um alarme sonoro e acompanhe seu tempo em tela cheia — grátis e sem cadastro.
 			</p>
 		</section>
 
@@ -46,33 +54,46 @@ const faqs = [
 		</section>
 
 		<section class="article">
-			<h2 class="text-2xl font-semibold mb-3">Atalhos de duração</h2>
-			<p class="lead">Abra uma contagem já configurada. Ela só começa quando você toca em Iniciar.</p>
+			<h2 class="text-2xl font-semibold mb-3">Atalhos de contagem regressiva</h2>
+			<p class="lead">Abra um temporizador online já configurado para o tempo desejado. A contagem só começa quando você toca em Iniciar.</p>
 			<nav class="flex flex-wrap gap-2" aria-label="Durações prontas">
+				<a class="chip chip-link" href="/temporizador/1-minuto/">1 minuto</a>
+				<a class="chip chip-link" href="/temporizador/3-minutos/">3 minutos</a>
 				<a class="chip chip-link" href="/temporizador/5-minutos/">5 minutos</a>
 				<a class="chip chip-link" href="/temporizador/10-minutos/">10 minutos</a>
 				<a class="chip chip-link" href="/temporizador/15-minutos/">15 minutos</a>
+				<a class="chip chip-link" href="/temporizador/20-minutos/">20 minutos</a>
 				<a class="chip chip-link" href="/temporizador/25-minutos/">25 minutos</a>
 				<a class="chip chip-link" href="/temporizador/30-minutos/">30 minutos</a>
+				<a class="chip chip-link" href="/temporizador/45-minutos/">45 minutos</a>
 				<a class="chip chip-link" href="/temporizador/60-minutos/">1 hora</a>
 			</nav>
 
-			<h2 class="text-2xl font-semibold mt-10 mb-3">Como usar</h2>
+			<h2 class="text-2xl font-semibold mt-10 mb-3">Como usar o temporizador online</h2>
 			<ol class="instructions">
-				<li>Escolha uma duração pronta ou ajuste horas, minutos e segundos.</li>
-				<li>Toque em <strong>Iniciar</strong>; use <strong>Pausar</strong> ou <strong>Retomar</strong> quando precisar.</li>
-				<li>Quando terminar, toque em <strong>Reiniciar</strong> para configurar a próxima contagem.</li>
+				<li>Escolha uma duração pronta acima ou ajuste horas, minutos e segundos no mostrador.</li>
+				<li>Toque em <strong>Iniciar</strong> (ou aperte <kbd>Espaço</kbd>); use <strong>Pausar</strong>, <strong>Retomar</strong> ou os botões <strong>±1 min</strong> sempre que precisar.</li>
+				<li>Quando o alarme tocar, clique em <strong>Reiniciar</strong> para preparar a próxima contagem ou ative “Continuar após o zero” nas configurações.</li>
 			</ol>
 			<p>
 				Se você precisa planejar tarefas, rascunhar anotações de estudo ou organizar ideias visualmente enquanto acompanha seu tempo, ferramentas como o <a href="https://simplesketchpad.com/" target="_blank" rel="noopener">Simple Sketchpad</a> podem servir como uma tela rápida e prática de apoio.
 			</p>
 
+			<h2 class="text-2xl font-semibold mt-10 mb-3">Temporizador, Pomodoro, cronômetro e intervalos no mesmo lugar</h2>
+			<p>
+				Além da <strong>contagem regressiva online</strong> padrão, você pode alternar no topo do aplicativo para o
+				<a href="/pomodoro/">Pomodoro online</a> (ciclos automáticos de 25 min de foco e 5 min de pausa), o
+				<a href="/cronometro/">cronômetro com voltas</a> para medir tempo decorrido, os
+				<a href="/intervalos/">intervalos HIIT e Tabata</a>, a <a href="/meditacao/">meditação</a> com toques suaves e as
+				<a href="/sequencias/">sequências personalizadas</a> de etapas.
+			</p>
+
 			<h2 class="text-2xl font-semibold mt-10 mb-3">Recursos do temporizador</h2>
 			<ul class="feature-list">
-				<li><strong>Alarme sonoro:</strong> escolha entre sons e ajuste o volume nas configurações. Use “Testar som” antes de iniciar.</li>
-				<li><strong>Tela cheia:</strong> amplie o mostrador pelo botão de tela cheia; a disponibilidade depende do navegador e do aparelho.</li>
-				<li><strong>Link compartilhável:</strong> envie uma contagem já configurada para outra pessoa.</li>
-				<li><strong>Contagem precisa:</strong> ao voltar de outra aba, o tempo restante é recalculado; a reprodução do alarme em segundo plano não é garantida.</li>
+				<li><strong>Alarme sonoro e volume:</strong> escolha entre sons como digital, sino e zen e ajuste o volume nas configurações. Use “Testar som” antes de iniciar.</li>
+				<li><strong>Tela cheia (modo foco):</strong> amplie os números pelo botão de tela cheia ou pela tecla <kbd>F</kbd> para enxergar à distância em estudos, treinos ou cozinha.</li>
+				<li><strong>Vários timers e link ao vivo:</strong> abra múltiplas abas com “Novo timer” ou compartilhe uma sala ao vivo para sincronizar a contagem com outras pessoas.</li>
+				<li><strong>Contagem precisa pelo relógio:</strong> ao voltar de outra aba, o tempo restante é recalculado automaticamente; também é possível conferir guias práticos no nosso <a href="/blog/">blog sobre organização do tempo</a>.</li>
 			</ul>
 
 			<h2 class="text-2xl font-semibold mt-10 mb-3">Perguntas frequentes</h2>

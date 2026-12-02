@@ -15,16 +15,18 @@ interface Props {
 	sub: string;
 	initial?: string;
 	robots?: string;
+	hreflang?: boolean;
 	jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const { heading, sub, initial, robots } = Astro.props;
+const { heading, sub, initial, robots, hreflang } = Astro.props;
 ---
 <Base
 	title={Astro.props.title}
 	description={Astro.props.description}
 	path={Astro.props.path}
 	robots={robots}
+	hreflang={hreflang}
 	jsonLd={Astro.props.jsonLd}
 >
 	<article class="mx-auto max-w-page px-4 pt-10 pb-20">

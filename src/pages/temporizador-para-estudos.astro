@@ -1,11 +1,11 @@
 ---
 import ToolPage from '../components/ToolPage.astro';
-import { faqJsonLd } from '../data/site';
+import { breadcrumbJsonLd, faqJsonLd } from '../data/site';
 
 const faqs = [
 	{
 		q: 'Qual o melhor tempo para estudar?',
-		a: 'Não há uma duração única para todas as tarefas. Esta página começa em 25 minutos; ajuste o tempo conforme o que pretende fazer.',
+		a: 'Não há uma duração única para todas as tarefas. Esta página começa em 25 minutos; ajuste o tempo conforme o que pretende fazer (como 25, 45 ou 60 minutos).',
 	},
 	{
 		q: 'Como usar o timer nos estudos?',
@@ -17,22 +17,28 @@ const faqs = [
 	},
 	{
 		q: 'Como organizar sessões longas de revisão?',
-		a: 'A recomendação de especialistas em produtividade é trabalhar em blocos de 50 minutos de estudo intenso seguidos de 10 minutos de intervalo de descanso visual e hidratação.',
+		a: 'Muitos estudantes preferem blocos de 45 ou 50 minutos de estudo intenso seguidos de 10 minutos de descanso visual e hidratação, ajustando conforme o cansaço e a matéria.',
 	},
 ];
 ---
 <ToolPage
-	title="Temporizador para Estudos de 25 Minutos | Grátis"
-	description="Inicie uma sessão de estudos com 25 minutos já configurados. Ajuste a duração ou escolha o Pomodoro para ciclos e pausas automáticos."
+	title="Temporizador para Estudos Online — 25 Minutos e Blocos | Grátis"
+	description="Temporizador para estudos grátis com 25 minutos já configurados. Ajuste a duração para 45 ou 60 min, teste o som e use em tela cheia para focar."
 	path="/temporizador-para-estudos/"
-	heading="Temporizador para estudos"
-	sub="Uma sessão individual de 25 minutos, sem alternância automática de fases."
+	heading="Temporizador para Estudos"
+	sub="Uma sessão de estudo configurada para 25 minutos, ajustável para qualquer duração."
 	initial={JSON.stringify({ seconds: 1500, mode: 'timer', label: 'Estudos' })}
-	jsonLd={faqJsonLd(faqs)}
+	jsonLd={[
+		faqJsonLd(faqs),
+		breadcrumbJsonLd([
+			{ name: 'Início', path: '/' },
+			{ name: 'Temporizador para estudos', path: '/temporizador-para-estudos/' },
+		]),
+	]}
 >
 	<p class="article-lead">
-		O temporizador abre configurado para <strong>25 minutos</strong> e fica parado até você tocar em Iniciar.
-		Use-o para uma sessão única; ele não troca automaticamente para uma pausa nem registra um histórico de estudo.
+		O <strong>temporizador para estudos</strong> abre configurado para <strong>25 minutos</strong> e fica parado até você tocar em Iniciar.
+		Use-o para uma sessão única sem alternância automática; também é possível ajustar para <a href="/temporizador/45-minutos/">45 minutos</a> ou <a href="/temporizador/60-minutos/">1 hora</a>.
 	</p>
 	<h2>Como maximizar seu rendimento nos estudos</h2>
 	<p>
@@ -40,15 +46,16 @@ const faqs = [
 	</p>
 	<ul>
 		<li><strong>Blocos de Foco Clássicos (25 min):</strong> Ideal para leitura concentrada, resolução de exercícios pontuais ou resumos rápidos.</li>
-		<li><strong>Blocos Profundos (50 min):</strong> Recomendado para matérias complexas que demandam imersão prolongada (ex: programação, exatas ou redação acadêmica).</li>
-		<li><strong>Revisões Ativas (15 min):</strong> Perfeito para método de repetição espaçada, revisão de flashcards ou mapas conceituais.</li>
+		<li><strong>Blocos Profundos (45 a 60 min):</strong> Recomendado para matérias complexas, programação, redação ou simulados do ENEM e concursos.</li>
+		<li><strong>Revisões Ativas (<a href="/temporizador/15-minutos/">15 min</a>):</strong> Perfeito para repetição espaçada, revisão de flashcards ou mapas conceituais.</li>
 	</ul>
-	<h2>Dicas para evitar distrações</h2>
+	<h2>Dicas para evitar distrações e planejar a sessão</h2>
 	<p>
-		Antes de dar play no cronômetro, silencie notificações do celular, mantenha água por perto e deixe à mão apenas os materiais necessários para a sessão atual. Use o modo de <strong>Tela Cheia</strong> para focar unicamente na contagem regressiva.
+		Antes de dar play no cronômetro, silencie notificações do celular, mantenha água por perto e deixe à mão apenas os materiais necessários para a sessão atual. Use o modo de <strong>Tela Cheia</strong> (<kbd>F</kbd>) para focar unicamente na contagem regressiva.
 	</p>
 	<p>
-		Se você busca ciclos automáticos com avisos sonoros de descanso curto e longo, experimente nosso <a href="/pomodoro/">temporizador Pomodoro</a>.
+		Quer um roteiro passo a passo para organizar suas matérias? Confira nosso guia:
+		<a href="/blog/como-planejar-uma-sessao-de-estudos/">Como planejar uma sessão de estudos em quatro etapas</a>. Se você busca ciclos automáticos com avisos sonoros de descanso curto e longo, experimente nosso <a href="/pomodoro/">Pomodoro online</a>; para medir quanto tempo leva cada questão ou simulado, use o <a href="/cronometro/">cronômetro de estudos</a>.
 	</p>
 	<h2>Perguntas frequentes</h2>
 	{faqs.map((f) => (

@@ -1,50 +1,74 @@
 ---
 import ToolPage from '../components/ToolPage.astro';
-import { faqJsonLd } from '../data/site';
+import { breadcrumbJsonLd, faqJsonLd } from '../data/site';
 
 const faqs = [
 	{
-		q: 'Como funcionam os ciclos do Pomodoro?',
-		a: 'O temporizador começa com 25 minutos de foco e alterna para pausas de 5 minutos. A cada quatro blocos de foco, a pausa longa padrão é de 15 minutos.',
+		q: 'O que é o método Pomodoro e como funciona?',
+		a: 'O método Pomodoro é uma técnica de gestão do tempo criada por Francesco Cirillo: você trabalha ou estuda em blocos de foco de 25 minutos, faz uma pausa curta de 5 minutos e, a cada quatro blocos concluídos, faz uma pausa longa de 15 minutos.',
 	},
 	{
-		q: 'Posso alterar a duração das fases?',
-		a: 'Sim. Abra Configurações para ajustar o foco, as pausas e a quantidade de ciclos antes de iniciar.',
+		q: 'Como funciona este Pomodoro online?',
+		a: 'O temporizador Pomodoro acima já abre configurado no padrão clássico (25 min de foco, 5 min de pausa curta e 15 min de pausa longa a cada 4 ciclos). Basta tocar em Iniciar; o alarme sonoro avisa a cada troca de fase e avança os ciclos automaticamente.',
 	},
 	{
-		q: 'Como saber se o aviso sonoro está funcionando?',
-		a: 'Toque em Testar som antes de iniciar e confira o volume e o ícone de som. O navegador ou o sistema pode limitar áudio em segundo plano ou com a tela bloqueada.',
+		q: 'Posso alterar a duração das fases do Pomodoro?',
+		a: 'Sim. Abra Configurações antes de iniciar para personalizar o tempo de foco (por exemplo, 50 minutos para estudo profundo), as pausas curta e longa e a quantidade de ciclos.',
+	},
+	{
+		q: 'Como saber se o alarme sonoro está funcionando?',
+		a: 'Toque em Testar som antes de começar e confira o volume e o ícone de áudio. O navegador pode exigir interação prévia na página e pode limitar áudio em segundo plano ou com a tela bloqueada.',
+	},
+	{
+		q: 'O Pomodoro online funciona no celular sem instalar aplicativo?',
+		a: 'Sim. Ele funciona direto no navegador do celular ou computador, grátis e sem cadastro, com suporte a tela cheia (modo foco) e atalho na tela inicial.',
 	},
 	{
 		q: 'Qual é a diferença entre o Pomodoro e o temporizador de estudos?',
-		a: 'O Pomodoro alterna automaticamente entre foco e pausas. O temporizador de estudos é uma contagem única para quem prefere definir uma sessão sem ciclos.',
+		a: 'O Pomodoro online alterna automaticamente entre foco e pausas com avisos sonoros. O temporizador para estudos é uma contagem regressiva única para quem prefere uma sessão contínua sem ciclos automáticos.',
 	},
 ];
 ---
 <ToolPage
-	title="Pomodoro Online com Ciclos Automáticos | Grátis"
-	description="Temporizador Pomodoro com 25 minutos de foco, pausas automáticas e ciclos configuráveis. Teste o som e use em tela cheia."
+	title="Pomodoro Online com Alarme e Ciclos Automáticos | Grátis"
+	description="Pomodoro online grátis com 25 minutos de foco, pausas automáticas de 5 e 15 min, alarme sonoro e modo tela cheia. Use a técnica Pomodoro direto no navegador."
 	path="/pomodoro/"
-	heading="Pomodoro com ciclos de foco e pausa"
-	sub="Comece com 25 minutos de foco, pausas curtas e uma pausa longa a cada quatro ciclos."
+	heading="Pomodoro Online com Foco e Pausas"
+	sub="25 minutos de foco, pausas curtas de 5 minutos e pausa longa a cada quatro ciclos — com alarme sonoro."
 	initial={JSON.stringify({ mode: 'pomodoro' })}
-	jsonLd={faqJsonLd(faqs)}
+	jsonLd={[
+		faqJsonLd(faqs),
+		breadcrumbJsonLd([
+			{ name: 'Início', path: '/' },
+			{ name: 'Pomodoro Online', path: '/pomodoro/' },
+		]),
+	]}
 >
 	<p class="article-lead">
-		Este modo já abre com <strong>25 minutos de foco</strong>, <strong>5 minutos de pausa curta</strong> e
-		<strong>15 minutos de pausa longa</strong> a cada quatro ciclos. Toque em Iniciar quando estiver pronto; as fases
-		avançam automaticamente por padrão.
+		O <strong>Pomodoro online</strong> ajuda a manter o foco em sessões de <a href="/temporizador-para-estudos/">estudos</a>,
+		leitura e trabalho profundo sem precisar cronometrar na cabeça. O relógio já abre no padrão clássico da
+		<strong>técnica Pomodoro</strong>: <strong>25 minutos de foco</strong>, <strong>5 minutos de pausa curta</strong> e
+		<strong>15 minutos de pausa longa</strong> a cada quatro ciclos.
 	</p>
-	<h2>Como usar</h2>
+	<h2>Como usar o cronômetro Pomodoro online</h2>
 	<ul>
-		<li>Toque em <strong>Iniciar</strong> para começar o primeiro bloco.</li>
-		<li>O temporizador passa de foco para pausa curta e retorna ao foco automaticamente.</li>
-		<li>A pausa longa acontece após quatro blocos de foco; altere os tempos e ciclos em Configurações.</li>
-		<li>Use <strong>Testar som</strong> antes de começar e <strong>Tela cheia</strong> para ampliar o mostrador.</li>
+		<li><strong>Foco (25 min):</strong> escolha uma única tarefa e trabalhe sem interrupções até o alarme tocar (ou abra um bloco avulso de <a href="/temporizador/25-minutos/">25 minutos</a>).</li>
+		<li><strong>Pausa curta (5 min):</strong> levante, beba água e descanse os olhos por <a href="/temporizador/5-minutos/">5 minutos</a> antes do próximo bloco.</li>
+		<li><strong>Pausa longa (15 min):</strong> após 4 ciclos completos, faça um descanso maior de <a href="/temporizador/15-minutos/">15 minutos</a> para recuperar a atenção.</li>
+		<li><strong>Personalizável:</strong> ajuste o tempo de foco, pausas e rodadas em Configurações ou use o botão <strong>Pular</strong> quando precisar avançar uma etapa.</li>
 	</ul>
+	<h2>Por que usar um método Pomodoro online com som e tela cheia</h2>
 	<p>
-		Para uma contagem única sem alternância automática, use o <a href="/temporizador-para-estudos/">temporizador para estudos</a>.
-		Para medir o tempo decorrido, abra o <a href="/cronometro/">cronômetro</a>.
+		Ao contrário de anotações manuais no relógio, um <strong>temporizador Pomodoro online com som</strong> automatiza a
+		transição entre esforço e descanso. Teste o áudio com <strong>Testar som</strong>, escolha o toque de sua
+		preferência nas configurações e ative o modo <strong>Tela cheia</strong> (tecla <kbd>F</kbd>) para esconder distrações
+		e acompanhar apenas o andamento do ciclo atual.
+	</p>
+	<p>
+		Quer aprender a adaptar os blocos à sua rotina? Leia nosso guia prático:
+		<a href="/blog/como-usar-pomodoro-na-pratica/">Como usar o método Pomodoro na prática</a>. Se preferir uma
+		contagem única sem pausas automáticas, abra o <a href="/temporizador-para-estudos/">temporizador para estudos</a>;
+		para medir o tempo decorrido sem limite prévio, use o <a href="/cronometro/">cronômetro online</a>.
 	</p>
 	<h2>Perguntas frequentes</h2>
 	{faqs.map((f) => (

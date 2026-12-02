@@ -1,50 +1,64 @@
 ---
 import ToolPage from '../components/ToolPage.astro';
-import { faqJsonLd } from '../data/site';
+import { breadcrumbJsonLd, faqJsonLd } from '../data/site';
 
 const faqs = [
 	{
-		q: 'Como usar o temporizador de meditação?',
-		a: 'O mostrador abre configurado para 10 minutos e fica parado até você tocar em Iniciar. Ajuste a duração nas configurações se preferir outro tempo.',
+		q: 'Como usar o temporizador de meditação online?',
+		a: 'O mostrador abre configurado para 10 minutos e fica parado até você tocar em Iniciar. Ajuste a duração (como 5, 10, 15 ou 20 minutos) se preferir outro ritmo.',
 	},
 	{
-		q: 'Posso escolher o som do alarme?',
-		a: 'Sim. Escolha entre os sons disponíveis nas configurações e toque em Testar som para conferir o volume antes de iniciar.',
+		q: 'Qual é o melhor tempo de meditação para iniciantes?',
+		a: 'Para quem está começando, blocos curtos de 5 a 10 minutos ajudam a criar regularidade sem pressa. Com o tempo, você pode aumentar para 15 ou 20 minutos.',
 	},
 	{
-		q: 'O alarme toca se eu bloquear o celular?',
-		a: 'Não há garantia de reprodução de áudio quando o navegador suspende a página ou o aparelho está bloqueado. Ao voltar à página, o tempo restante é recalculado.',
+		q: 'Qual som de alarme devo escolher para meditação?',
+		a: 'Em Configurações, você pode selecionar o som “zen” ou “chime” para um aviso mais suave ao final da prática e testar o volume antes de iniciar.',
 	},
 	{
-		q: 'Como criar uma prática com várias etapas?',
-		a: 'Use a página de Sequências para montar etapas com durações e avisos próprios.',
+		q: 'O alarme toca se eu bloquear a tela do celular?',
+		a: 'Não há garantia de áudio quando o navegador suspende a página ou o celular está bloqueado. Ao voltar à página, o tempo restante é recalculado, mas para garantir o som prefira manter a tela ativa.',
+	},
+	{
+		q: 'Como criar uma prática de respiração ou meditação em etapas?',
+		a: 'Use a página de Sequências para montar etapas guiadas (inspirar, segurar, expirar ou blocos de atenção e relaxamento) com durações e sons próprios.',
 	},
 ];
 ---
 <ToolPage
-	title="Temporizador para Meditação Online com Alarme | Grátis"
-	description="Configure uma contagem regressiva para meditação, escolha um som e teste o volume antes de iniciar."
+	title="Temporizador para Meditação Online com Som Suave | Grátis"
+	description="Temporizador de meditação online grátis com toques suaves (zen e sino). Configure 5, 10 ou 20 minutos, teste o áudio e pratique sem distrações."
 	path="/meditacao/"
-	heading="Temporizador para meditação"
-	sub="Uma contagem regressiva para sua prática, com duração e som configuráveis."
+	heading="Temporizador para Meditação"
+	sub="Escolha a duração, selecione um som suave e deixe o relógio cuidar do tempo enquanto você pratica."
 	initial={JSON.stringify({ mode: 'meditation', seconds: 600, label: 'Meditação' })}
-	jsonLd={faqJsonLd(faqs)}
+	jsonLd={[
+		faqJsonLd(faqs),
+		breadcrumbJsonLd([
+			{ name: 'Início', path: '/' },
+			{ name: 'Meditação', path: '/meditacao/' },
+		]),
+	]}
 >
 	<p class="article-lead">
-		O temporizador abre em modo de contagem regressiva, configurado para <strong>10 minutos</strong>. Ajuste a
-		duração, escolha um som e toque em Iniciar quando estiver pronto.
+		Meditar fica mais tranquilo quando você não precisa ficar olhando para o relógio. Este
+		<strong>temporizador para meditação online</strong> abre configurado para <strong>10 minutos</strong> e aguarda o seu
+		toque em Iniciar, com aviso sonoro suave ao final da sessão.
 	</p>
-	<h2>Como usar</h2>
+	<h2>Como meditar com o temporizador online</h2>
 	<ul>
-		<li>Escolha uma duração pronta ou ajuste o tempo nas configurações.</li>
-		<li>Toque em <strong>Testar som</strong> para conferir o áudio.</li>
-		<li>Toque em <strong>Iniciar</strong> para começar a contagem.</li>
-		<li>Use <strong>Tela cheia</strong> para ampliar o mostrador.</li>
+		<li><strong>Escolha a duração:</strong> mantenha 10 minutos ou selecione atalhos rápidos de <a href="/temporizador/5-minutos/">5 minutos</a>, <a href="/temporizador/15-minutos/">15 minutos</a> ou <a href="/temporizador/20-minutos/">20 minutos</a>.</li>
+		<li><strong>Ajuste um som suave:</strong> abra Configurações, escolha o timbre <strong>zen</strong> ou <strong>chime</strong> e toque em <strong>Testar som</strong> para acertar o volume.</li>
+		<li><strong>Evite distrações na tela:</strong> ative o modo <strong>Tela cheia</strong> (<kbd>F</kbd>) para exibir apenas um mostrador limpo e calmo.</li>
+		<li><strong>Conclua sem pressa:</strong> ao ouvir o toque final, faça duas ou três respirações profundas antes de encerrar a prática.</li>
 	</ul>
-	<h2>Outras ferramentas</h2>
+	<h2>Meditação livre ou prática guiada em etapas</h2>
 	<p>
-		Para montar uma prática em etapas, use <a href="/sequencias/">Sequências</a>. Para uma contagem única sem o modo
-		de meditação, abra o <a href="/">temporizador online</a>.
+		Use esta página para sessões silenciosas de atenção plena, respiração ou relaxamento antes de dormir. Se preferir
+		alternar etapas — como aquecimento corporal, respiração guiada e encerramento — monte sua própria rotina em
+		<a href="/sequencias/">Sequências</a>. Veja também o guia específico na página
+		<a href="/temporizador-para-meditacao/">temporizador para meditação</a> ou volte ao
+		<a href="/">temporizador online</a> para contagens gerais.
 	</p>
 	<h2>Perguntas frequentes</h2>
 	{faqs.map((f) => (

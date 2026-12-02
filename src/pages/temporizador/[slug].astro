@@ -1,6 +1,6 @@
 ---
 import ToolPage from '../../components/ToolPage.astro';
-import { MINUTE_PAGES } from '../../data/site';
+import { MINUTE_PAGES, breadcrumbJsonLd, faqJsonLd } from '../../data/site';
 
 interface Props {
 	minutes: number;
@@ -18,49 +18,186 @@ export function getStaticPaths() {
 	});
 }
 
+interface DurationGuide {
+	lead: string;
+	uses: Array<{ title: string; detail: string }>;
+	tip: string;
+	extraFaqQ: string;
+	extraFaqA: string;
+}
+
+const guides: Record<number, DurationGuide> = {
+	1: {
+		lead: 'Um minuto (60 segundos) é o intervalo ideal para tarefas rápidas, pausas entre séries de musculação, exercícios isométricos e etapas curtas na cozinha.',
+		uses: [
+			{ title: 'Treino e prancha isométrica', detail: 'marque 60 segundos de prancha abdominal ou o intervalo exato de recuperação entre séries.' },
+			{ title: 'Respiração consciente', detail: 'use um minuto para fazer cinco ou seis ciclos lentos de inspiração e expiração entre tarefas.' },
+			{ title: 'Cozinha e preparo rápido', detail: 'controle fervuras curtas, selagem de carnes ou o tempo de espera antes de coar.' },
+		],
+		tip: 'Em contagens de 1 minuto, vale clicar em Testar som antes de iniciar e usar a tecla F para deixar os segundos grandes em tela cheia.',
+		extraFaqQ: 'Quantos segundos tem um temporizador de 1 minuto?',
+		extraFaqA: 'Um minuto equivale exatamente a 60 segundos. Se precisar de 30 ou 45 segundos, você pode ajustar os segundos manualmente no mostrador antes de iniciar.',
+	},
+	3: {
+		lead: 'Três minutos (180 segundos) são muito usados para rounds de boxe, preparo de chá ou macarrão instantâneo, escovação detalhada e apresentações rápidas (pitch).',
+		uses: [
+			{ title: 'Cozinha e bebidas', detail: 'tempo clássico de infusão para chás verdes e pretos, preparo de ovo mole ou massas frescas.' },
+			{ title: 'Rounds de treino e boxe', detail: 'um assalto padrão de boxe dura 3 minutos; combine com o modo Intervalos se quiser repetir vários rounds.' },
+			{ title: 'Reuniões e discursos curtos', detail: 'organize falas de 3 minutos em reuniões diárias (daily) ou apresentações de ideias.' },
+		],
+		tip: 'Se quiser vários blocos de 3 minutos seguidos com 1 minuto de pausa, abra a ferramenta de Intervalos para alternar automaticamente.',
+		extraFaqQ: 'Como saber quantos segundos faltam nos 3 minutos?',
+		extraFaqA: 'O mostrador exibe a contagem regressiva em minutos e segundos (03:00 até 00:00) em tempo real e também mostra o tempo restante no título da aba do navegador.',
+	},
+	5: {
+		lead: 'Cinco minutos são a duração padrão da pausa curta no método Pomodoro, além de um tempo prático para descanso visual, tarefas domésticas rápidas e preparos simples na cozinha.',
+		uses: [
+			{ title: 'Pausa curta do Pomodoro', detail: 'levante da cadeira, beba água e descanse os olhos por 5 minutos entre blocos de 25 minutos de foco.' },
+			{ title: 'Organização relâmpago', detail: 'aplique a regra dos 5 minutos para iniciar uma tarefa adiada ou arrumar a mesa de trabalho.' },
+			{ title: 'Café e receitas rápidas', detail: 'acompanhe o tempo de prensa francesa, legumes no vapor ou pré-aquecimento.' },
+		],
+		tip: 'Caso queira emendar blocos de 25 minutos de estudo com pausas automáticas de 5 minutos, experimente o Pomodoro online.',
+		extraFaqQ: 'Este temporizador de 5 minutos toca alarme quando termina?',
+		extraFaqA: 'Sim. Ao chegar a zero, o alarme sonoro configurado toca e a tela sinaliza o fim da contagem. Teste o som antes para confirmar o volume no seu aparelho.',
+	},
+	10: {
+		lead: 'Dez minutos formam um bloco versátil para meditação diária, leitura breve, cozimento de massas e ovos ou intervalos estruturados de descanso entre aulas.',
+		uses: [
+			{ title: 'Meditação e atenção plena', detail: '10 minutos são suficientes para uma prática silenciosa diária com o timbre suave zen ou chime.' },
+			{ title: 'Cozinha e ponto de preparo', detail: 'controle o cozimento de macarrão al dente, ovo cozido firme ou legumes assados.' },
+			{ title: 'Revisão rápida de anotações', detail: 'releia resumos logo após uma aula para reforçar os pontos principais.' },
+		],
+		tip: 'Na cozinha ou nos estudos, ative “Continuar após o zero” nas configurações se quiser ver quantos segundos se passaram depois do alarme.',
+		extraFaqQ: 'Posso alterar o som do alarme nos 10 minutos?',
+		extraFaqA: 'Sim. Abra Configurações para escolher entre os sons disponíveis, ajustar o volume e testar antes de tocar em Iniciar.',
+	},
+	15: {
+		lead: 'Quinze minutos correspondem à pausa longa clássica do método Pomodoro, a sessões curtas de revisão ativa (flashcards) e a tarefas de forno ou descanso.',
+		uses: [
+			{ title: 'Pausa longa entre estudos', detail: 'depois de quatro blocos de foco, tire 15 minutos longe das telas para recuperar a atenção.' },
+			{ title: 'Sprints de revisão ou limpeza', detail: 'delimite 15 minutos para responder e-mails acumulados ou revisar cartões de estudo.' },
+			{ title: 'Assados e receitas médias', detail: 'acompanhe fornadas rápidas, pães de queijo ou grelhados sem perder o ponto.' },
+		],
+		tip: 'Precisa de 15 minutos repetidos em sequência? Use o botão “+1 min” ou “-1 min” durante a contagem se quiser adaptar o bloco na hora.',
+		extraFaqQ: 'O temporizador de 15 minutos funciona em tela cheia no celular?',
+		extraFaqA: 'Sim. Toque em Tela cheia para ampliar o mostrador e ative a opção de manter a tela acesa nas configurações se precisar acompanhar à distância.',
+	},
+	20: {
+		lead: 'Vinte minutos são ideais para um cochilo estratégico (power nap), uma sessão intermediária de meditação, caminhada curta ou acompanhamento de receitas no forno.',
+		uses: [
+			{ title: 'Cochilo revigorante (Power Nap)', detail: 'delimitar 20 minutos ajuda a descansar sem entrar em sono profundo e acordar mais disposto.' },
+			{ title: 'Meditação prolongada', detail: 'um tempo equilibrado para aprofundar a respiração sem olhar para o relógio.' },
+			{ title: 'Organização por blocos', detail: 'dedique 20 minutos exclusivos a uma única tarefa difícil antes de avaliar o próximo passo.' },
+		],
+		tip: 'Se você precisa de ciclos de 20 minutos alternados com descanso, também pode usar o modo Sequências ou abrir vários timers simultâneos em abas.',
+		extraFaqQ: 'O alarme funciona com o navegador em segundo plano?',
+		extraFaqA: 'Ao voltar para a aba, o tempo restante é recalculado com exatidão pelo relógio do aparelho, mas o sistema operacional pode suspender o áudio se a página ficar minimizada ou a tela bloqueada.',
+	},
+	25: {
+		lead: 'Vinte e cinco minutos são a duração mais famosa para foco concentrado: um bloco completo da técnica Pomodoro para estudar, programar, escrever ou resolver exercícios.',
+		uses: [
+			{ title: 'Bloco individual de estudos', detail: 'estude uma matéria sem redes sociais ou celular até o alarme tocar.' },
+			{ title: 'Trabalho profundo sem interrupções', detail: 'feche notificações e foque em uma única entrega durante 25 minutos corridos.' },
+			{ title: 'Escrita e leitura densa', detail: 'ideal para avançar capítulos de livros técnicos ou redações de provas.' },
+		],
+		tip: 'Esta página faz uma contagem única de 25 minutos. Se quiser que o relógio mude sozinho para 5 minutos de pausa e repita o ciclo, use o Pomodoro online.',
+		extraFaqQ: 'Qual a diferença entre este timer de 25 minutos e o Pomodoro?',
+		extraFaqA: 'Aqui a contagem para ao chegar em zero, dando controle total para continuar ou descansar quando quiser. No modo Pomodoro, as pausas de 5 e 15 minutos começam automaticamente.',
+	},
+	30: {
+		lead: 'Meia hora (30 minutos) é o bloco mais equilibrado para reuniões objetivas, treinos em casa, sessões de leitura e controle de pratos no forno.',
+		uses: [
+			{ title: 'Reuniões com horário fechado', detail: 'use a tela cheia ou o compartilhamento ao vivo para manter todos alinhados ao tempo de 30 minutos.' },
+			{ title: 'Sessão de treino ou estudo', detail: 'meia hora contínua é suficiente para um treino focado ou uma bateria de questões.' },
+			{ title: 'Forno e preparos demorados', detail: 'controle bolos, tortas e legumes assados com um alarme claro no final.' },
+		],
+		tip: 'Quer dividir esses 30 minutos entre várias pessoas? Clique no ícone de sala ao vivo para gerar um link sincronizado em tempo real.',
+		extraFaqQ: 'Posso pausar e retomar os 30 minutos depois?',
+		extraFaqA: 'Sim. Toque em Pausar (ou pressione Espaço) a qualquer momento e clique em Retomar quando quiser continuar de onde parou.',
+	},
+	45: {
+		lead: 'Quarenta e cinco minutos equivalem à duração clássica de uma aula escolar, de um bloco de estudo profundo (deep work) ou de uma redação cronometrada.',
+		uses: [
+			{ title: 'Aulas, palestras e oficinas', detail: 'acompanhe o tempo de explicação ou dinâmica de sala com precisão em tela cheia.' },
+			{ title: 'Simulado de redação', detail: 'pratique escrever rascunho e versão final dentro de 45 minutos para ganhar ritmo de prova.' },
+			{ title: 'Imersão em projetos', detail: 'tempo suficiente para entrar em estado de fluxo em código, design ou pesquisa.' },
+		],
+		tip: 'Em blocos longos de 45 minutos, planeje fazer uma pausa de 10 a 15 minutos ao final antes de iniciar a próxima bateria.',
+		extraFaqQ: 'Posso adicionar mais minutos depois que os 45 minutos começarem?',
+		extraFaqA: 'Sim. Os botões “-1 min” e “+1 min” logo abaixo do mostrador permitem estender ou encurtar a contagem sem precisar reiniciar.',
+	},
+	60: {
+		lead: 'Uma hora (60 minutos) é a escolha padrão para simulados, blocos extensos de estudo e trabalho, controle de tempo de provas e assados lentos na cozinha.',
+		uses: [
+			{ title: 'Simulados e resolução de provas', detail: 'acompanhe blocos de 1 hora com precisão para treinar gestão de tempo para o ENEM e concursos.' },
+			{ title: 'Sessão longa de estudo ou trabalho', detail: 'dedique 60 minutos inteiros a um relatório, revisão extensa ou aula gravada.' },
+			{ title: 'Cozinha e assados de forno', detail: 'controle receitas que pedem 1 hora de cozimento usando vários timers se houver outras panelas.' },
+		],
+		tip: 'Se quiser dividir sua hora em blocos menores com descansos programados, alterne entre o Pomodoro online e o guia de Planejamento de Estudos.',
+		extraFaqQ: 'Como configurar 1 hora no temporizador online?',
+		extraFaqA: 'Esta página já vem pré-configurada exatamente em 60:00 (1 hora). Basta clicar em Iniciar para começar a contagem regressiva imediatamente.',
+	},
+};
+
 const { minutes, slugLabel, initial } = Astro.props;
 const duration = minutes === 60 ? '1 hora' : `${minutes} ${minutes === 1 ? 'minuto' : 'minutos'}`;
 const displayDuration = minutes === 60 ? '1 Hora' : `${minutes} ${minutes === 1 ? 'Minuto' : 'Minutos'}`;
-const title = `Temporizador de ${displayDuration} com Alarme | Grátis`;
-const description = `Temporizador de ${duration} com alarme sonoro. Inicie quando quiser, pause, reinicie, teste o som ou use a tela cheia.`;
-const examples: Record<number, string> = {
-	1: 'Use um minuto para marcar uma pausa curta ou acompanhar uma tarefa rápida.',
-	3: 'Use três minutos para cronometrar uma tarefa breve ou uma pausa entre atividades.',
-	5: 'Use cinco minutos para uma pausa curta, preparar uma bebida ou marcar uma tarefa rápida.',
-	10: 'Use dez minutos para uma pausa, uma revisão breve ou uma tarefa com horário definido.',
-	15: 'Use quinze minutos para revisar anotações, fazer uma pausa ou acompanhar uma atividade curta.',
-	20: 'Use vinte minutos para reservar um bloco de trabalho ou acompanhar uma tarefa sem pressa.',
-	25: 'Use vinte e cinco minutos para uma sessão individual de foco; para ciclos automáticos, abra o Pomodoro.',
-	30: 'Use trinta minutos para organizar uma sessão de trabalho, uma reunião ou uma tarefa doméstica.',
-	45: 'Use quarenta e cinco minutos para reservar um bloco de trabalho ou estudo.',
-	60: 'Use uma hora para acompanhar uma sessão longa ou dividir uma atividade em blocos menores.',
-};
+const title = `Temporizador de ${displayDuration} Online com Alarme | Grátis`;
+const description = `Temporizador de ${duration} online grátis com alarme sonoro e tela cheia. Comece a contagem regressiva de ${duration} com um clique, pause ou reinicie sem cadastro.`;
+const guide = guides[minutes] ?? guides[5];
+
+const faqs = [
+	{
+		q: `Como iniciar o temporizador de ${duration}?`,
+		a: `O relógio já abre ajustado em ${duration}. Clique em Iniciar (ou aperte Espaço) para começar a contagem regressiva imediatamente, sem precisar digitar nada.`,
+	},
+	{
+		q: guide.extraFaqQ,
+		a: guide.extraFaqA,
+	},
+	{
+		q: `Posso usar o temporizador de ${duration} no celular sem instalar nada?`,
+		a: 'Sim. A contagem funciona direto no navegador do celular ou computador, com suporte a tela cheia e compartilhamento por link.',
+	},
+];
 ---
 <ToolPage
 	title={title}
 	description={description}
 	path={`/temporizador/${slugLabel}/`}
-	heading={title.replace(' | Grátis', '')}
-	sub={`Contagem regressiva configurada para ${duration}. Ela só começa quando você toca em Iniciar.`}
+	heading={`Temporizador de ${displayDuration}`}
+	sub={`Contagem regressiva configurada para ${duration} com alarme sonoro. Toque em Iniciar para começar.`}
 	initial={initial}
-	robots="noindex, follow"
+	hreflang={false}
+	jsonLd={[
+		faqJsonLd(faqs),
+		breadcrumbJsonLd([
+			{ name: 'Início', path: '/' },
+			{ name: `Temporizador de ${duration}`, path: `/temporizador/${slugLabel}/` },
+		]),
+	]}
 >
-	<p class="article-lead">
-		O mostrador já está ajustado para <strong>{duration}</strong>, mas permanece parado até você iniciar. Não é
-		necessário configurar o tempo novamente.
-	</p>
-	<h2>Como usar</h2>
+	<p class="article-lead">{guide.lead}</p>
+
+	<h2>Para que usar o temporizador de {duration}</h2>
 	<ul>
-		<li>Toque em <strong>Iniciar</strong> para começar a contagem.</li>
-		<li>Use <strong>Pausar</strong> e <strong>Retomar</strong> para interromper e continuar.</li>
-		<li>Toque em <strong>Reiniciar</strong> para voltar ao tempo inicial.</li>
-		<li>Use o botão <strong>Tela cheia</strong> para ampliar o mostrador.</li>
-		<li>Toque em <strong>Testar som</strong> para conferir o áudio antes de começar.</li>
+		{guide.uses.map((u) => (
+			<li><strong>{u.title}:</strong> {u.detail}</li>
+		))}
 	</ul>
-	<h2>Uma ideia para {duration}</h2>
-	<p>{examples[minutes] ?? `Use ${duration} para reservar um período definido para a sua tarefa.`}</p>
+
+	<h2>Como usar e personalizar</h2>
+	<ul>
+		<li>Toque em <strong>Iniciar</strong> (ou aperte <kbd>Espaço</kbd>) para começar a contagem regressiva de {duration}.</li>
+		<li>Use <strong>Pausar</strong>, <strong>Retomar</strong> ou <strong>Reiniciar</strong> (<kbd>R</kbd>) a qualquer momento.</li>
+		<li>Ajuste rapidamente com <strong>±1 min</strong> ou amplie o mostrador com <strong>Tela cheia</strong> (<kbd>F</kbd>).</li>
+		<li>Clique em <strong>Testar som</strong> antes de começar para escolher o toque e conferir o volume no aparelho.</li>
+	</ul>
+	<p>{guide.tip}</p>
+
+	<h2>Outras durações prontas</h2>
 	<p>
-		Para escolher outro tempo, use o <a href="/">temporizador online</a> ou selecione uma duração abaixo:
+		Precisa de outro tempo? Escolha uma contagem regressiva diferente abaixo ou volte ao <a href="/">temporizador online</a> para digitar horas, minutos e segundos personalizados:
 	</p>
 	<nav class="flex flex-wrap gap-2 mb-4" aria-label="Outras durações">
 		{
@@ -70,9 +207,16 @@ const examples: Record<number, string> = {
 		}
 	</nav>
 	<p>
-		Para ciclos automáticos, veja o <a href="/pomodoro/">Pomodoro</a>. Para contar o tempo para cima, use o
-		<a href="/cronometro/">cronômetro</a>.
+		Para ciclos automáticos de foco e pausa, use o <a href="/pomodoro/">Pomodoro online</a>. Para medir o tempo decorrido sem limite, abra o <a href="/cronometro/">cronômetro</a>.
 	</p>
+
+	<h2>Perguntas frequentes</h2>
+	{faqs.map((f) => (
+		<div class="faq-item">
+			<h3 class="faq-q">{f.q}</h3>
+			<p class="faq-a">{f.a}</p>
+		</div>
+	))}
 </ToolPage>
 
 <style>

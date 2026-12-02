@@ -16,6 +16,13 @@ export default defineConfig({
 	},
 	integrations: [
 		sitemap({
+			filter: (page) => {
+				if (/\/(404|500)\/?$/.test(page)) return false;
+				if (/^https:\/\/meutemporizadoronline\.com\/(en|es|ja|fr|de|ko|it)\/temporizador\//.test(page)) {
+					return false;
+				}
+				return true;
+			},
 			i18n: {
 				defaultLocale: 'pt',
 				locales: {

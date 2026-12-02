@@ -1,45 +1,63 @@
 ---
 import ToolPage from '../components/ToolPage.astro';
-import { faqJsonLd } from '../data/site';
+import { breadcrumbJsonLd, faqJsonLd } from '../data/site';
 
 const faqs = [
 	{
-		q: 'Como escolher um tempo para cozinhar?',
-		a: 'Defina a duração indicada pela sua receita e teste o som antes de começar. A reprodução do alarme pode depender das configurações do aparelho.',
+		q: 'Como usar o temporizador de cozinha online?',
+		a: 'Defina a duração indicada pela receita, toque em Testar som para confirmar o volume do alarme e clique em Iniciar. Mantenha a aba visível e o volume do aparelho ligado para ouvir o aviso.',
 	},
 	{
-		q: 'Dá para usar vários timers na cozinha?',
-		a: 'Sim. Use “Novo timer” para criar contagens separadas quando diferentes receitas precisarem de horários distintos.',
+		q: 'Dá para usar vários timers de cozinha ao mesmo tempo?',
+		a: 'Sim. Toque em “Novo timer” acima do mostrador para criar contagens separadas — por exemplo, uma para o forno e outra para o arroz ou massa na panela.',
+	},
+	{
+		q: 'Quanto tempo marcar para cozinhar ovo ou macarrão?',
+		a: 'Como referência comum, ovo cozido de gema mole costuma levar cerca de 6 a 7 minutos após a fervura e gema firme cerca de 10 a 12 minutos; massas variam conforme a embalagem (geralmente 8 a 12 minutos). Sempre acompanhe o ponto visualmente.',
 	},
 ];
 ---
 <ToolPage
-	title="Temporizador para cozinha — receitas no ponto"
-	description="Temporizador para acompanhar o tempo de preparo de receitas. Configure a duração, teste o alarme sonoro e use em tela cheia."
+	title="Temporizador para Cozinha Online com Alarme | Grátis"
+	description="Temporizador de cozinha grátis com alarme sonoro e vários timers simultâneos. Marque o tempo do forno, ovo, arroz e massas direto no navegador."
 	path="/temporizador-para-cozinha/"
-	heading="Temporizador para cozinha"
-	sub="Acompanhe o tempo de preparo sem precisar ficar olhando para o relógio."
+	heading="Temporizador para Cozinha"
+	sub="Acompanhe o tempo de preparo de receitas sem esquecer a panela no fogo ou o tabuleiro no forno."
 	initial={JSON.stringify({ seconds: 600, mode: 'timer', label: 'Cozinha' })}
-	jsonLd={faqJsonLd(faqs)}
+	jsonLd={[
+		faqJsonLd(faqs),
+		breadcrumbJsonLd([
+			{ name: 'Início', path: '/' },
+			{ name: 'Temporizador para cozinha', path: '/temporizador-para-cozinha/' },
+		]),
+	]}
 >
 	<p class="article-lead">
-		Escolha uma duração adequada à receita, teste o som e inicie a contagem. Ative “Continuar após o zero” nas
-		configurações se quiser acompanhar também o tempo decorrido depois que a contagem terminar.
+		Este <strong>temporizador para cozinha online</strong> abre preparado para <strong>10 minutos</strong> e permite criar
+		vários alarmes paralelos pelo botão <strong>Novo timer</strong>. Ative “Continuar após o zero” nas configurações para
+		saber exatamente quantos minutos se passaram desde que o alarme tocou.
 	</p>
-	<h2>Tempos mais usados</h2>
+	<h2>Tempos mais usados na cozinha</h2>
 	<ul>
-		<li><strong><a href="/temporizador/1-minuto/">1 min</a></strong> — ovo de colher, molho no fogão, chá coado.</li>
-		<li><strong><a href="/temporizador/5-minutos/">5 min</a></strong> — arroz branco curto, legumes no vapor, café passado.</li>
-		<li><strong><a href="/temporizador/10-minutos/">10 min</a></strong> — massas frescas, ovo mulet, leguminosas.</li>
-		<li><strong><a href="/temporizador/15-minutos/">15</a>–<a href="/temporizador/30-minutos/">30 min</a></strong> — assados, risotos e sobremesas em bloco.</li>
+		<li><strong><a href="/temporizador/1-minuto/">1 minuto</a> e <a href="/temporizador/3-minutos/">3 minutos</a>:</strong> infusão de chá, fervura rápida, redução de molho ou descanso de bife.</li>
+		<li><strong><a href="/temporizador/5-minutos/">5 minutos</a>:</strong> legumes no vapor, preparo de café coado ou aquecimento curto na airfryer.</li>
+		<li><strong><a href="/temporizador/10-minutos/">10 minutos</a>:</strong> massa al dente, ovo cozido firme, grãos na pressão após pegar chiado.</li>
+		<li><strong><a href="/temporizador/15-minutos/">15</a> a <a href="/temporizador/45-minutos/">45 minutos</a>:</strong> bolos, assados de forno, risotos e cozimentos lentos.</li>
 	</ul>
+	<h2>Dicas práticas para não perder o ponto</h2>
 	<p>
-		Use <strong>Tela cheia</strong> para ampliar o mostrador. Para medir o tempo decorrido em uma receita, abra o
-		<a href="/cronometro/">cronômetro</a>.
+		Sempre clique em <strong>Testar som</strong> antes de ir para o fogão e use <strong>Tela cheia</strong> (<kbd>F</kbd>)
+		para enxergar os números de longe. Se quiser aprender a coordenar várias etapas ao mesmo tempo, leia nosso artigo:
+		<a href="/blog/como-organizar-o-tempo-na-cozinha/">Como organizar o tempo na cozinha com temporizadores</a>. Para medir
+		quanto tempo uma receita leva do início ao fim, abra o <a href="/cronometro/">cronômetro online</a>.
 	</p>
 	<h2>Perguntas frequentes</h2>
-	<div class="faq-item"><h3 class="faq-q">{faqs[0].q}</h3><p class="faq-a">{faqs[0].a}</p></div>
-	<div class="faq-item"><h3 class="faq-q">{faqs[1].q}</h3><p class="faq-a">{faqs[1].a}</p></div>
+	{faqs.map((f) => (
+		<div class="faq-item">
+			<h3 class="faq-q">{f.q}</h3>
+			<p class="faq-a">{f.a}</p>
+		</div>
+	))}
 </ToolPage>
 
 <style>

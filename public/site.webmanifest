@@ -18,7 +18,7 @@
     { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Temporizador", "short_name": "Temporizador", "url": "/temporizador/", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Temporizador", "short_name": "Temporizador", "url": "/", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Cronômetro", "short_name": "Cronômetro", "url": "/cronometro/", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Pomodoro", "short_name": "Pomodoro", "url": "/pomodoro/", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "Intervalos", "short_name": "Intervalos", "url": "/intervalos/", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }] }

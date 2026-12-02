@@ -1,10 +1,10 @@
 ---
 import ToolPage from '../components/ToolPage.astro';
-import { faqJsonLd } from '../data/site';
+import { breadcrumbJsonLd, faqJsonLd } from '../data/site';
 
 const faqs = [
 	{
-		q: 'Com meditar com um temporizador?',
+		q: 'Como meditar com um temporizador?',
 		a: 'Defina 5 ou 10 minutos, sente-se ereto e confortável, inicie e mantenha a atenção na respiração. Ao tocar o alarme, encerre fechando o momento — sem pressa de sair da posição.',
 	},
 	{
@@ -20,7 +20,13 @@ const faqs = [
 	heading="Temporizador para meditação"
 	sub="Uma contagem regressiva para sua prática, com duração e som configuráveis."
 	initial={JSON.stringify({ mode: 'meditation', seconds: 600, label: 'Meditação' })}
-	jsonLd={faqJsonLd(faqs)}
+	jsonLd={[
+		faqJsonLd(faqs),
+		breadcrumbJsonLd([
+			{ name: 'Início', path: '/' },
+			{ name: 'Temporizador para meditação', path: '/temporizador-para-meditacao/' },
+		]),
+	]}
 >
 	<p class="article-lead">
 		O temporizador abre configurado para <strong>10 minutos</strong> e aguarda você tocar em Iniciar. Ajuste a

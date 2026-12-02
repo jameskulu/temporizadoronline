@@ -1,65 +1,70 @@
 ---
 import ToolPage from '../components/ToolPage.astro';
-import { faqJsonLd } from '../data/site';
+import { breadcrumbJsonLd, faqJsonLd } from '../data/site';
 
 const faqs = [
 	{
 		q: 'O que é um cronômetro online?',
-		a: 'Um cronômetro conta o tempo decorrido desde o início. É diferente do temporizador, que faz uma contagem regressiva até zero.',
+		a: 'Um cronômetro online conta o tempo decorrido desde o zero direto no navegador, sem precisar baixar aplicativos. É diferente do temporizador, que faz uma contagem regressiva até zero.',
 	},
 	{
 		q: 'Qual a diferença entre cronômetro e temporizador?',
-		a: 'O temporizador conta para trás e avisa ao chegar a zero. O cronômetro começa no zero e conta para cima.',
+		a: 'O temporizador conta para trás a partir de um tempo escolhido e avisa ao chegar a zero. O cronômetro começa no zero e conta para cima até você pausar ou reiniciar.',
 	},
 	{
-		q: 'O cronômetro online marca voltas?',
-		a: 'Sim. Toque em Volta durante a contagem para registrar o tempo da volta e o total acumulado. Reiniciar zera o cronômetro e as voltas.',
+		q: 'O cronômetro online marca voltas (parciais)?',
+		a: 'Sim. Toque em Volta durante a contagem para registrar o tempo de cada trecho (parcial) e o total acumulado. Reiniciar zera o cronômetro e limpa as voltas.',
 	},
 	{
-		q: 'O que acontece se eu trocar de aba?',
-		a: 'Ao voltar à página, o cronômetro recalcula o tempo decorrido. Isso não garante que o navegador mantenha a página ativa enquanto o celular está bloqueado.',
+		q: 'O cronômetro continua preciso se eu trocar de aba ou bloquear a tela?',
+		a: 'Ao voltar à página, o cronômetro recalcula o tempo decorrido pelo relógio do sistema, evitando atrasos de animação. Porém, o navegador pode suspender a aba em segundo plano enquanto o celular está bloqueado.',
 	},
 	{
-		q: 'Posso usar em tela cheia?',
-		a: 'Sim. Use o botão Tela cheia para ampliar o mostrador; a disponibilidade pode variar conforme o navegador e o aparelho.',
+		q: 'Posso usar o cronômetro em tela cheia e pelo teclado?',
+		a: 'Sim. Use o botão Tela cheia (ou a tecla F) para ampliar os números na tela, Espaço para iniciar ou pausar e R para reiniciar.',
 	},
 ];
 ---
 <ToolPage
-	title="Cronômetro Online com Voltas | Grátis"
-	description="Meça o tempo decorrido com um cronômetro online. Registre voltas, pause ou reinicie e amplie o mostrador em tela cheia."
+	title="Cronômetro Online com Voltas e Tela Cheia | Grátis"
+	description="Cronômetro online grátis para medir tempo decorrido com precisão. Registre voltas e parciais, use em tela cheia e controle pelo teclado ou celular."
 	path="/cronometro/"
-	heading="Cronômetro"
-	sub="Meça o tempo decorrido e registre voltas. Toque em Iniciar quando quiser começar."
+	heading="Cronômetro Online"
+	sub="Meça o tempo decorrido e registre voltas com precisão. Toque em Iniciar para começar."
 	initial={JSON.stringify({ mode: 'stopwatch' })}
-	jsonLd={faqJsonLd(faqs)}
+	jsonLd={[
+		faqJsonLd(faqs),
+		breadcrumbJsonLd([
+			{ name: 'Início', path: '/' },
+			{ name: 'Cronômetro Online', path: '/cronometro/' },
+		]),
+	]}
 >
 	<p class="article-lead">
-		O cronômetro abre em modo de contagem crescente e começa parado. Se você trocar de aba, o tempo decorrido é
-		recalculado quando voltar; o navegador pode suspender a página e o áudio enquanto o aparelho está bloqueado.
+		O <strong>cronômetro online</strong> começa parado no zero e mede o tempo decorrido em tempo real direto no
+		navegador. Mesmo que você troque de aba, a diferença é recalculada pelo relógio do aparelho ao retornar — ideal para
+		<strong>estudos, treinos, simulados e medições rápidas</strong>.
 	</p>
-	<h2>Para que usar um cronômetro</h2>
+	<h2>Para que usar o cronômetro online</h2>
 	<ul>
-		<li><strong><a href="/temporizador-para-exercicios/">Exercícios:</a></strong> medir série, descanso ou a corrida de hoje.</li>
-		<li><strong>Provas e vestibulares:</strong> controle exato do tempo de uma questão ou da prova completa.</li>
-		<li><strong>Jogos de tabuleiro:</strong> cronômetro de turno justo para todos.</li>
-		<li><strong>Testes e processos:</strong> saber exatamente quanto tempo algo leva.</li>
+		<li><strong><a href="/temporizador-para-estudos/">Estudos e simulados:</a></strong> cronometre quanto tempo você leva por questão ou prova inteira (ENEM, vestibulares e concursos).</li>
+		<li><strong><a href="/temporizador-para-exercicios/">Exercícios e corridas:</a></strong> marque voltas a cada série, quilômetro ou volta na pista e compare seus tempos parciais.</li>
+		<li><strong>Jogos e dinâmicas:</strong> acompanhe turnos, partidas de xadrez, cubos mágicos e apresentações com cronômetro em tela cheia.</li>
+		<li><strong>Tarefas do dia a dia:</strong> descubra exatamente quanto tempo uma atividade leva antes de planejar seus próximos blocos.</li>
 	</ul>
+	<h2>Como usar o cronômetro com voltas e atalhos</h2>
+	<p>
+		Toque em <strong>Iniciar</strong> (ou pressione <kbd>Espaço</kbd>) para iniciar a contagem crescente. Clique em
+		<strong>Volta</strong> sempre que quiser salvar uma marca intermediária sem parar o relógio — a lista exibe o tempo da
+		volta individual e o acumulado. Use <strong>Pausar</strong> para interromper temporariamente, <strong>Tela cheia</strong>
+		(<kbd>F</kbd>) para ampliar o mostrador à distância e <strong>Reiniciar</strong> (<kbd>R</kbd>) para zerar tudo.
+	</p>
 	<h2>Qual a diferença entre cronômetro e temporizador?</h2>
 	<p>
-		O <a href="/">temporizador</a> faz uma contagem regressiva e avisa quando chega a zero. O cronômetro começa no
-		zero e conta para cima. Use cada ferramenta conforme queira medir o tempo decorrido ou o tempo restante.
-	</p>
-	<h2>Como usar o cronômetro online</h2>
-	<p>
-		Toque em <strong>Iniciar</strong> para começar e em <strong>Volta</strong> para marcar trechos sem interromper a
-		contagem. Use <strong>Pausar</strong> para parar temporariamente e <strong>Reiniciar</strong> para zerar o total
-		e a lista de voltas.
-	</p>
-	<h2>Para que usar o cronômetro</h2>
-	<p>
-		Marque voltas em treinos, provas ou tarefas para comparar trechos e consultar o tempo total. Para sessões de
-		foco com pausas automáticas, use o <a href="/pomodoro/">Pomodoro</a>.
+		O <a href="/">temporizador online</a> faz uma contagem regressiva e dispara um alarme quando chega a zero. Já o
+		cronômetro conta para cima a partir do zero e não tem limite predefinido. Se quiser alternar blocos automáticos de foco e
+		descanso, experimente o <a href="/pomodoro/">Pomodoro online</a>; para saber qual ferramenta escolher em cada situação,
+		veja o guia <a href="/blog/temporizador-cronometro-ou-pomodoro/">Temporizador, cronômetro ou Pomodoro</a>.
 	</p>
 	<h2>Perguntas frequentes</h2>
 	{faqs.map((f) => (
